@@ -74,7 +74,7 @@ class Profile(Base):
     role = Column(
         SQLEnum(
             Roles,
-            name = "profile_rolles",
+            name = "profile_roles",
             values_callable = enum_values
         ),
         default=Roles.STUDENT,

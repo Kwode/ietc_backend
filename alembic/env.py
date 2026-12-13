@@ -1,4 +1,8 @@
 from logging.config import fileConfig
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
 
 from sqlalchemy import engine_from_config
 from sqlalchemy import pool
@@ -8,9 +12,12 @@ from alembic import context
 from src.ietc_backend.models.profile import Base
 from src.ietc_backend.models import profile
 
+datebase_url = os.getenv("DATABASE_URL")
+
 # this is the Alembic Config object, which provides
 # access to the values within the .ini file in use.
 config = context.config
+config.set_main_option("sqlalchemy.url", datebase_url.replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
@@ -41,7 +48,7 @@ def run_migrations_offline() -> None:
     script output.
 
     """
-    url = config.get_main_option("sqlalchemy.url")
+    url = config.get_main_option("sqlalchemy.url", datebase_url.replace("%", "%%"))
     context.configure(
         url=url,
         target_metadata=target_metadata,
